@@ -1,0 +1,85 @@
+# =========================
+# 🔐 Secrets & environment
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# 🐍 Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
+
+# =========================
+# 📦 Distribution / build
+# =========================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# =========================
+# 🧪 Testing / coverage
+# =========================
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# =========================
+# 📝 Logs
+# =========================
+*.log
+
+# =========================
+# 💾 Database
+# =========================
+*.sqlite3
+*.db
+
+# =========================
+# ⚙️ IDE / Editors
+# =========================
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# =========================
+# 🐳 Docker (если будет)
+# =========================
+docker-compose.override.yml
+
+# =========================
+# 📁 Temporary files
+# =========================
+*.swp
+*.swo
+*~
+
+# =========================
+# 🔒 Secrets (extra safety)
+# =========================
+*.pem
+*.key
+*.crt
+
+# =========================
+# 📊 Optional exports
+# =========================
+*.csv
+*.xlsx
