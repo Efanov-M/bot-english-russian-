@@ -32,6 +32,22 @@ def show_main_menu(chat_id):
     bot.send_message(chat_id, "Главное меню:", reply_markup=markup)
 
 
+def go_to_menu(message, text="Главное меню:"):
+    user_id = message.from_user.id
+    user_states[user_id] = "menu"
+
+    if text:
+        bot.send_message(message.chat.id, text)
+
+    show_main_menu(message.chat.id)
+
+
+def menu_button_markup():
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.add(types.KeyboardButton("В меню"))
+    return markup
+
+
 
 @bot.message_handler(commands=['start'])
 def start_message(message):
@@ -53,6 +69,10 @@ def handle(message):
     user_id = message.from_user.id
     state = user_states.get(user_id)
 
+    if message.text == "В меню":
+        go_to_menu(message)
+        return
+
     # --- MENU ---
     if state == "menu":
 
@@ -62,7 +82,8 @@ def handle(message):
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
             markup.add(
                 types.KeyboardButton("eng → rus"),
-                types.KeyboardButton("rus → eng")
+                types.KeyboardButton("rus → eng"),
+                types.KeyboardButton("В меню")
             )
 
             bot.send_message(message.chat.id, "Выбери тип тренировки:", reply_markup=markup)
@@ -73,7 +94,8 @@ def handle(message):
             markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
             markup.add(
                 types.KeyboardButton("Показать категории"),
-                types.KeyboardButton("Показать фразы")
+                types.KeyboardButton("Показать фразы"),
+                types.KeyboardButton("В меню")
             )
 
             bot.send_message(message.chat.id, "Выбери:", reply_markup=markup)
@@ -85,7 +107,8 @@ def handle(message):
             markup.add(
                 types.KeyboardButton("Добавить слово"),
                 types.KeyboardButton("Удалить слово"),
-                types.KeyboardButton("Добавить фразу")
+                types.KeyboardButton("Добавить фразу"),
+                types.KeyboardButton("В меню")
             )
 
             bot.send_message(message.chat.id, "Выбери режим:", reply_markup=markup)
@@ -143,7 +166,8 @@ def handle(message):
 
         bot.send_message(
             message.chat.id,
-            "Введи перевод слова:"
+            "Введи перевод слова:",
+            reply_markup=menu_button_markup()
         )
 
     elif state == "waiting_translation_word":
@@ -154,7 +178,8 @@ def handle(message):
 
         bot.send_message(
             message.chat.id,
-            "Введи категорию:"
+            "Введи категорию:",
+            reply_markup=menu_button_markup()
         )
 
     elif state == "waiting_category_add_word":
@@ -167,8 +192,7 @@ def handle(message):
         category_id = get_category_id(category_name)
 
         if category_id is None:
-            bot.send_message(message.chat.id, "Категория не найдена")
-            user_states[user_id] = "menu"
+            go_to_menu(message, "Категория не найдена")
             return
 
         add_word(eng, rus, category_id)
@@ -184,7 +208,7 @@ def handle(message):
         else:
             bot.send_message(message.chat.id, "Слово уже есть у вас")
 
-        user_states[user_id] = "menu"
+        go_to_menu(message, "")
 
     # --- WAITING PHRASE ---
     elif state == "waiting_phrase":
@@ -195,7 +219,8 @@ def handle(message):
 
         bot.send_message(
             message.chat.id,
-            "Введи перевод фразы:"
+            "Введи перевод фразы:",
+            reply_markup=menu_button_markup()
         )
 
     elif state == "waiting_translation_phrase":
@@ -206,7 +231,8 @@ def handle(message):
 
         bot.send_message(
             message.chat.id,
-            "Введи категорию:"
+            "Введи категорию:",
+            reply_markup=menu_button_markup()
         )
 
     elif state == "waiting_category_add_phrase":
@@ -219,8 +245,7 @@ def handle(message):
         category_id = get_category_id(category_name)
 
         if category_id is None:
-            bot.send_message(message.chat.id, "Категория не найдена")
-            user_states[user_id] = "menu"
+            go_to_menu(message, "Категория не найдена")
             return
 
         res = add_phrase(eng, rus, category_id)
@@ -230,7 +255,7 @@ def handle(message):
         else:
             bot.send_message(message.chat.id, "Фраза уже существует")
 
-        user_states[user_id] = "menu"
+        go_to_menu(message, "")
 
     # --- DELETE WORD ---
     elif state == "waiting_delete_word":
@@ -242,8 +267,7 @@ def handle(message):
         user_id_db = get_user(user_id)
 
         if word_id is None or user_id_db is None:
-            bot.send_message(message.chat.id, "Слово не найдено")
-            user_states[user_id] = "menu"
+            go_to_menu(message, "Слово не найдено")
             return
 
         res = remove_user_word(user_id_db, word_id)
@@ -253,7 +277,7 @@ def handle(message):
         else:
             bot.send_message(message.chat.id, "У вас нет такого слова")
 
-        user_states[user_id] = "menu"
+        go_to_menu(message, "")
 
     # --- Training eng -> rus ---
     # elif state == "training_eng":
@@ -286,8 +310,7 @@ def handle(message):
 
         data = user_sessions.get(user_id)
         if not data:
-            bot.send_message(message.chat.id, "Ошибка, начни заново")
-            user_states[user_id] = "menu"
+            go_to_menu(message, "Ошибка, начни заново")
             return
 
         user_answer = message.text
@@ -345,8 +368,7 @@ def handle(message):
 
         data = user_sessions.get(user_id)
         if not data:
-            bot.send_message(message.chat.id, "Ошибка, начни заново")
-            user_states[user_id] = "menu"
+            go_to_menu(message, "Ошибка, начни заново")
             return
 
         user_answer = message.text
@@ -428,17 +450,13 @@ def handle(message):
 
             session = user_sessions.get(user_id)
             if not session or "phrases" not in session or "index" not in session:
-                bot.send_message(message.chat.id, "Сессия потеряна, начни заново")
-                user_states[user_id] = "menu"
-                show_main_menu(message.chat.id)
+                go_to_menu(message, "Сессия потеряна, начни заново")
                 return
             phrases = session["phrases"]
             index = session["index"] + 1
 
             if index >= len(phrases):
-                bot.send_message(message.chat.id, "Фразы закончились")
-                user_states[user_id] = "menu"
-                show_main_menu(message.chat.id)
+                go_to_menu(message, "Фразы закончились")
                 return
 
             session["index"] = index
@@ -459,8 +477,7 @@ def start_training_question(message, mode):
 
     data = create_question(user_id, mode)
     if not data:
-        bot.send_message(message.chat.id, "Ошибка, начни заново")
-        user_states[user_id] = "menu"
+        go_to_menu(message, "Ошибка, начни заново")
         return
 
     user_sessions[user_id] = data
