@@ -68,7 +68,12 @@ def generate_words():
     """
     eng = []
     rus = []
+
     list_exam_words = get_random_word_en_rus()
+
+  
+    if not list_exam_words:
+        return None, None
 
     for e, r in list_exam_words:
         eng.append(e)
@@ -100,7 +105,10 @@ def generate_dict_for_ask(mode):
         'options': []
     }
 
-    eng, rus = generate_words(mode)
+    eng, rus = generate_words()
+
+    if not eng or not rus:
+        return None
     random_word = randint(0, len(eng) - 1)
 
     if mode == 'eng':

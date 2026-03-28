@@ -1,145 +1,114 @@
 # 🌍 Travel English Bot (EnglishCard)
 
-## 🇬🇧 Description
+⸻
 
-Travel English Bot is a Telegram bot designed to help users learn essential English vocabulary and quickly access useful phrases for real-life travel situations.
+## 📌 Description
 
-The project combines two independent systems:
- • 📚 Training mode — learn and practice English words
- • ✈️ Phrase helper — quick access to ready-to-use travel phrases
+Telegram bot for learning English vocabulary and travel phrases.
 
-This project is developed as part of a database course and demonstrates practical usage of:
- • PostgreSQL
- • Telegram Bot API
- • Python backend architecture
+The system includes:
+ • 📚 Training mode (quiz with answers)
+ • ✈️ Phrase mode (quick real-life phrases)
 
 ⸻
 
-## 🇷🇺 Описание
+## 🧱 Architecture
 
-Travel English Bot — это Telegram-бот для изучения английского языка, ориентированный на реальные ситуации в путешествиях.
-
-Бот состоит из двух независимых режимов:
- • 📚 Режим обучения — изучение слов
- • ✈️ Помощник фраз — быстрый доступ к готовым фразам
-
-Проект разработан в рамках курсовой работы по базам данных.
+[ Telegram ]
+      ↓
+[ Bot (Python) ]
+      ↓
+[ PostgreSQL ]
 
 ⸻
 
-## 🚀 Features
+## 🗄️ Database
 
- • Telegram bot interface
- • Word training with multiple-choice answers
- • Travel phrase library (Airport, Hotel, Restaurant, etc.)
- • User-specific vocabulary
- • PostgreSQL database
- • Clean and scalable architecture
-
-⸻
-
-## 🧱 Project Structure
-
-project/
-├── bot/            # Telegram handlers & UI
-├── db/             # Database models & queries
-├── logic/          # Business logic
-├── sql/            # SQL scripts (schema + seed)
-├── config.py
-├── main.py
-
-⸻
-
-## 🗄️ Database Structure
-
-The database includes at least 5 tables:
+Tables:
  • users
  • categories
  • words
  • phrases
- • user_words
-
-(See ER diagram below)
+ • users_words
 
 ⸻
 
-## ⚙️ Installation
+## 🐳 Docker Setup
 
-1. Clone repository
+1. Clone project
 
-git clone <https://github.com/yourusername/travel-english-bot.git>
-cd travel-english-bot
-
-1. Install dependencies
-
-pip install -r requirements.txt
-
-1. Setup PostgreSQL
-
-Create database:
-
-CREATE DATABASE english_bot;
-
-Run schema:
-
-psql -U user -d english_bot -f sql/schema.sql
+git clone <your_repo>
+cd project
 
 ⸻
 
-1. Configure environment
+1. Create .env
 
-Create .env file:
-
-BOT_TOKEN=your_telegram_token
-DB_HOST=localhost
+BOT_TOKEN=your_token
+DB_HOST=db
 DB_PORT=5432
 DB_NAME=bot_english_travel
 DB_USER=postgres
-DB_PASSWORD=yourpassword
+DB_PASSWORD=postgres
 
 ⸻
 
-1. Run bot
+1. Run
 
-python main.py
+docker-compose up --build
+
+⸻
+
+⚙️ What happens automatically
+ • PostgreSQL starts
+ • Tables are created
+ • Categories, words, phrases inserted
+ • Bot starts
+
+⸻
+
+## 📸 Screenshots
+
+Architecture
+
+![Bot_english](assets/Bot_english.png)
+
+
+Bot UI
+
+![Снимок экрана 2026-03-28 в 15.02.32](assets/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-03-28%20%D0%B2%2015.02.32.png)
+![Снимок экрана 2026-03-28 в 15.02.44](assets/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-03-28%20%D0%B2%2015.02.44.png)
+
 
 ⸻
 
 ## 🤖 Usage
 
- 1. Start bot:
-
-/start
-
- 1. Choose mode:
-
- • 📚 Learn words
- • ✈️ Travel phrases
-
- 1. Follow instructions in Telegram
+ 1. Open Telegram
+ 2. Send /start
+ 3. Choose mode:
+ • Training
+ • Learn
+ • Add mode
 
 ⸻
 
-🧠 Technologies
- • Python 3
+## 🧠 Technologies
+
+ • Python
  • PostgreSQL
- • pyTelegramBotAPI
- • Git / GitHub
+ • Docker
+ • Telegram Bot API
 
 ⸻
 
-📌 Roadmap
+## 📌 Notes
 
-See ROADMAP.md￼
-
-⸻
-
-📄 License
-
-MIT License
+ • DB auto-initializes from /sql
+ • Data persists via Docker volume
 
 ⸻
 
-👨‍💻 Author
+## 👨‍💻 Author
 
-EFANOV MIKHAIL
+Mikhail Efanov

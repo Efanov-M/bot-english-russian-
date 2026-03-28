@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS phrases (
     id SERIAL PRIMARY KEY,
     english TEXT NOT NULL,
     russian TEXT NOT NULL,
-    category_id INT NOT NULL REFERENCES categories(id)
+    category_id INT NOT NULL REFERENCES categories(id),
+    UNIQUE (english, russian, category_id)
 );
 
 CREATE TABLE IF NOT EXISTS users_words (
